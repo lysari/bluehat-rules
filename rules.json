@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 2026111501,
+  "version": 2026121401,
   "rules": [
     {
       "id": "setting.sip",
@@ -1147,7 +1147,7 @@
       "severity": "medium",
       "category": "hardening",
       "check": "xprotect",
-      "minimumVersion": 5369,
+      "minimumVersion": 5374,
       "summary": "XProtect is the malware scanner built into macOS. Apple updates its definitions on its own every few weeks, and old definitions miss current stealers and backdoors. Updates usually stop when Install Security Responses and system files is turned off, or when the Mac can't reach Apple's servers.",
       "remedy": "Open System Settings › General › Software Update, click the info button next to Automatic Updates, and turn on Install Security Responses and system files. Stay online and restart; macOS updates XProtect on its own. If it still shows a day later, install any waiting macOS update.",
       "references": [
@@ -2218,6 +2218,27 @@
       "references": [
         "https://socket.dev/blog/bee-js-compromise",
         "https://www.stepsecurity.io/blog/ethersphere-bee-js-13-3-0-compromise"
+      ]
+    },
+    {
+      "id": "malware.lawfulrat",
+      "title": "LawfulRAT remote access trojan posing as an Apple update service",
+      "severity": "critical",
+      "category": "backdoor",
+      "check": "path",
+      "paths": [
+        "~/Library/Application Support/com.apple.updateservice/core",
+        "~/Library/Application Support/com.apple.updateservice/.lock",
+        "~/Library/LaunchAgents/com.apple.updateservice.plist",
+        "~/Library/LaunchAgents/com.apple.updateservice.repair.plist",
+        "~/Library/Updates/.kls",
+        "~/Library/Updates/.klh.lock"
+      ],
+      "summary": "LawfulRAT arrives as a fake TradingView installer called SystemInstall and hides in a folder named like an Apple update service. It records what you type, steals passwords, crypto wallet phrases, SSH and cloud keys, and lets the attacker use your browser on a hidden screen you never see. A second part puts it back every five minutes if you delete only some files.",
+      "remedy": "Disconnect from the network. Run launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.apple.updateservice.repair.plist first, then the same for com.apple.updateservice.plist. Delete the files listed and restart. If git config --global core.hooksPath shows ~/.githooks and you didn't set it, run git config --global --unset core.hooksPath. From another device, change your Apple Account, email and banking passwords, move crypto to a new wallet, and replace your SSH keys and cloud and GitHub tokens.",
+      "references": [
+        "https://www.jamf.com/blog/lawfulrat-macos-rat/",
+        "https://www.malwarebytes.com/blog/threat-intel/2026/12/new-mac-malware-hides-your-browser-from-you-while-hackers-use-it"
       ]
     },
     {
